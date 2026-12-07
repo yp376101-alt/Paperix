@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Paperix, papelería en línea con útiles escolares, artículos de oficina y entregas a domicilio.">
+    <meta name="keywords" content="papelería, útiles escolares, libretas, lápices, hojas, oficina, Paperix">
+    <meta name="author" content="Paperix">
+
+    <title>Paperix | Papelería en línea</title>
+
+    <link rel="icon" href="Logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #fffaff;
+            color: #333;
+        }
+
+        header {
+            background: #7655c9;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: Pink;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #ee82ee;
+        }
+
+        .inicio {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 70px 8%;
+            gap: 30px;
+            background: linear-gradient(120deg, #f3eaff, #ffe6f2);
+        }
+        .inicio-texto {
+            max-width: 500px;
+        }
+        .inicio h1 {
+            font-size: 42px;
+            color: #ff00ff;
+        }
+        .inicio h1 span {
+            color: #ef70a7;
+        }
+        .inicio p {
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .inicio-imagen img {
+            width: 100%;
+            max-width: 430px;
+            border-radius: 25px;
+        }
+        .boton {
+            display: inline-block;
+            background: #ed78ad;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            border: none;
+            font-weight: bold;
+        }
+        .beneficios {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            padding: 40px 15px;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .beneficios div {
+            padding: 20px;
+        }
+        .beneficios h2 {
+            font-size: 35px;
+        }
+        .beneficios h3 {
+            color: #7655c9;
+        }
+
+        .nosotros {
+            padding: 70px 8%;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background: white;
+        }
+        .nosotros div {
+            flex: 1;
+            line-height: 1.8;
+        }
+        .nosotros p {
+            margin-top: 20px;
+        }
+        .nosotros img {
+            width: 45%;
+            border-radius: 25px;
+        }
+        .productos {
+            padding: 60px 10%;
+            text-align: center;
+            background: #f7f1ff;
+        }
+        section h2 {
+            color: #6848ae;
+            font-size: 30px;
+        }
+        .subtitulo {
+            margin-bottom: 35px;
+        }
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        .producto {
+            background: white;
+            padding: 18px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px #00000012;
+            transition: 0.3s;
+        }
+        .producto:hover {
+            transform: translateY(-7px);
+        }
+        .producto img {
+            width: 60%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        .producto h3 {
+            color: #7655c9;
+            margin: 12px;
+        }
+        .producto p {
+            margin-bottom: 10px;
+        }
+        .producto strong {
+            display: block;
+            color: #ed70a6;
+            font-size: 20px;
+            margin: 12px;
+        }
+        button {
+            background: #7655c9;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        button:hover, .boton:hover {
+            background: #ed70a6;
+        }
+
+        .carrito {
+            text-align: center;
+            padding: 45px 20px;
+            background: #fff0f6;
+        }
+        .carrito ul {
+            list-style: none;
+            margin: 20px;
+            line-height: 2;
+        }
+        .carrito h3 {
+            margin: 20px;
+        }
+
+        .multimedia {
+            text-align: center;
+            padding: 60px 20px;
+            background: #f3eaff;
+        }
+
+        .multimedia p {
+            margin: 15px;
+        }
+
+        .gif {
+            width: 220px;
+            max-width: 80%;
+            border-radius: 15px;
+            margin: 20px;
+        }
+
+        .multimedia video {
+        width: 100%;
+        max-width: 700px;
+        border-radius: 25px;
+        margin: 25px;
+       }
+
+        .multimedia audio {
+            display: block;
+            margin: 20px auto;
+            max-width: 200%;
+        }
+
+        .multimedia a {
+            color: #7655c9;
+            font-weight: bold;
+        }
+
+        .pedido {
+            padding: 60px 20px;
+            background: #fff0f6;
+            text-align: center;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px #00000012;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #6848ae;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #d7c8ed;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .comentarios {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .opinion {
+            background: #f5edff;
+            max-width: 550px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 15px;
+        }
+        .opinion h3 {
+            color: #f2b93e;
+        }
+        .opinion p {
+            margin: 12px;
+        }
+
+        footer {
+            background: #51368f;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        footer h2 {
+            color: white;
+            font-size: 32px;
+        }
+        footer p {
+            margin: 15px;
+        }
+
+        .enlaces {
+            margin: 20px;
+        }
+        .enlaces a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+        }
+        .enlaces a:hover {
+            color: #ffe27a;
+        }
+
+        .logo {
+        display: inline-block;
+        animation:girarLogo 3s linear infinite;
+        transform-origin: center center;
+        }
+        @keyframes girarLogo {
+          0% {
+                 transform: rotate(0deg);
+               }
+          100% { 
+                transform: rotate(360deg);
+               }
+             }
+ 
+        @media (max-width: 850px) {
+
+            .catalogo {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .inicio {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nosotros {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nosotros img {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        
+            nav {
+                text-align: center;
+            }
+            nav a {
+                display: inline-block;
+                margin: 6px;
+            }
+
+            .catalogo {
+                grid-template-columns: 1fr;
+            }
+
+            .inicio h1 {
+                font-size: 30px;
+            }
+
+            section h2 {
+                font-size: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <header>
+<header style="display: flex; align-items: center;">
+    <img src="logo.png" width="100" class="logo">
+
+    <h1 style="color: white; margin-left: 15px;">
+        Paperix✏
+    </h1>
+</header>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#productos">Productos</a>
+            <a href="#pedido">Pedidos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+    </header>
+
+
+    <section class="inicio" id="inicio">
+
+        <div class="inicio-texto">
+
+            <h1>¡Todo lo que necesitas está en <span>Paperix!</span></h1>
+
+            <p>
+                Dale color a tus ideas. Encuentra útiles escolares,
+                artículos de oficina y materiales creativos desde
+                la comodidad de tu hogar.
+            </p>
+
+            <a href="#productos" class="boton">Explorar productos</a>
+
+        </div>
+
+        <div class="inicio-imagen">
+
+            <img src="Oficinaypapeleria.jpg"
+                 alt="Materiales de escritura y papelería">
+
+        </div>
+
+    </section>
+
+    <section class="beneficios">
+
+        <div>
+            <h2>🚚</h2>
+            <h3>Entrega a domicilio</h3>
+            <p>Recibe tus compras en casa.</p>
+        </div>
+
+        <div>
+            <h2>💳</h2>
+            <h3>Compra sencilla</h3>
+            <p>Realiza tu pedido fácilmente.</p>
+        </div>
+
+        <div>
+            <h2>🎨</h2>
+            <h3>Gran variedad</h3>
+            <p>Todo para estudiar y crear.</p>
+        </div>
+
+    </section>
+
+
+    <section class="nosotros" id="nosotros">
+
+        <div>
+
+            <h2>¿Quiénes somos?</h2>
+            <p>
+                Paperix es una papelería en línea creada para facilitar
+                la compra de productos escolares y de oficina.
+                Nuestro objetivo es ofrecer variedad, comodidad y
+                un servicio accesible para todos nuestros clientes.
+            </p>
+
+            <p>
+                Contamos con una gran variedad de artículos para
+                estudiantes, maestros, oficinas y personas creativas.
+            </p>
+
+            <p>
+                ¡Haz tus compras sin salir de casa y recibe tus
+                productos directamente en tu domicilio!
+            </p>
+
+        </div>
+
+        <img src="Nosotros.jpg"
+             alt="Escritorio con artículos de papelería">
+
+    </section>
+
+
+    <section class="productos" id="productos">
+
+        <h2>Nuestros productos</h2>
+        <p class="subtitulo">¡Encuentra todo lo que necesitas!</p>
+        <div class="catalogo">
+
+            <div class="producto">
+                <img src="Libretas.jpg" alt="Libretas">
+                <h3>Libretas</h3>
+                <p>Libretas de diferentes diseños y tamaños.</p>
+                <strong>$45.00</strong>
+                <button onclick="agregar('Libretas',45)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Coloresypinturas.jpg" alt="Colores">
+                <h3>Colores y pinturas</h3>
+                <p>Materiales para expresar tu creatividad.</p>
+                <strong>$65.00</strong>
+                <button onclick="agregar('Colores y pinturas',65)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Lapicesyplumas.jpg" alt="Lápices">
+                <h3>Lápices y plumas</h3>
+                <p>Escritura cómoda para tus actividades.</p>
+                <strong>$25.00</strong>
+                <button onclick="agregar('Lápices y plumas',25)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Cuadernos.jpg" alt="Cuadernos">
+                <h3>Cuadernos</h3>
+                <p>Ideales para clases y apuntes.</p>
+                <strong>$35.00</strong>
+                <button onclick="agregar('Cuadernos',35)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Oficina.jpg" alt="Material de oficina">
+                <h3>Material de oficina</h3>
+                <p>Artículos indispensables para trabajar.</p>
+                <strong>$80.00</strong>
+                <button onclick="agregar('Material de oficina',80)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Mochilas.jpg" alt="Mochilas">
+                <h3>Mochilas</h3>
+                <p>Todo lo necesario para tu escuela.</p>
+                <strong>$150.00</strong>
+                <button onclick="agregar('Mochilas',150)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Gomas.jpg" alt="Gomas">
+                <h3>Gomas de borrar</h3>
+                <p>Gomas suaves para borrar sin maltratar tus hojas.</p>
+                <strong>$8.00</strong>
+                <button onclick="agregar('Gomas de borrar',8)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Sacapuntas.jpg" alt="Sacapuntas">
+                <h3>Sacapuntas</h3>
+                <p>Sacapuntas escolares de diferentes diseños.</p>
+                <strong>$12.00</strong>
+                <button onclick="agregar('Sacapuntas',12)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Colores.jpg" alt="Colores">
+                <h3>Colores</h3>
+                <p>Colores</p>
+                <strong>$18.00</strong>
+                <button onclick="agregar('Colores',22)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Hojas.jpg" alt="Hojas blancas">
+                <h3>Hojas blancas</h3>
+                <p>Paquete de hojas blancas tamaño carta.</p>
+                <strong>$75.00</strong>
+                <button onclick="agregar('Hojas blancas',75)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Hojascolores.jpg" alt="Hojas de colores">
+                <h3>Hojas de colores</h3>
+                <p>Hojas de distintos colores para manualidades.</p>
+                <strong>$45.00</strong>
+                <button onclick="agregar('Hojas de colores',45)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Tijeras.jpg" alt="Tijeras">
+                <h3>Tijeras</h3>
+                <p>Tijeras escolares para recortar papel.</p>
+                <strong>$15.00</strong>
+                <button onclick="agregar('Tijeras',15)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Pegamento.jpg" alt="Pegamento">
+                <h3>Pegamento</h3>
+                <p>Adhesivos para trabajos y proyectos escolares.</p>
+                <strong>$20.00</strong>
+                <button onclick="agregar('Pegamento',20)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Juegogeo.jpg" alt="Juego de geometría">
+                <h3>Juego de geometría</h3>
+                <p>Juegos para tus figuras.</p>
+                <strong>$40.00</strong>
+                <button onclick="agregar('Juego de geometría',40)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Reglas.jpg" alt="Reglas">
+                <h3>Reglas</h3>
+                <p>Reglas escolares para medir y trazar líneas.</p>
+                <strong>$15.00</strong>
+                <button onclick="agregar('Reglas',15)">Agregar al pedido</button>
+            </div>
+
+            <div class="producto">
+                <img src="Estucheras.jpg" alt="Estucheras">
+                <h3>Estucheras de colores</h3>
+                <p>Estucheras de muchos colores.</p>
+                <strong>$25.00</strong>
+                <button onclick="agregar('Estucheras',35)">Agregar al pedido</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="carrito">
+
+        <h2>🛒 Mi pedido</h2>
+        <ul id="lista"></ul>
+        <h3>Total: $<span id="total">0</span> MXN</h3>
+        <button onclick="vaciar()">Vaciar pedido</button>
+        <a href="#pedido" class="boton">Continuar con mi pedido</a>
+
+    </section>
+
+    <section class="multimedia">
+
+        <h2>¡Inspírate y crea con Paperix!</h2>
+
+        <p>Descubre un espacio lleno de ideas y creatividad.</p>
+
+        <img class="gif"
+             src="Lapicitos.GIF"
+             alt="Animación creativa">
+
+        <h3>Aqui te dejo un video sobre una creatividad navideña que podrias hacer en esta temporada...</h3>
+     
+           <div style="text-align: center;">
+           <video controls width="800" height="500">
+           <source src="video.mp4.mp4" type="video/mp4">
+            Tu navegador no soporta el video.
+            </video>
+      </div>
+
+        <h3>¡Aqui te dejo una canción para que la puedas escuchar mientras elaboras tu manualidad!</h3>
+        <audio controls>
+            <source src="Musica.mp3" type="audio/mp3">
+            Tu navegador no puede reproducir este audio.
+        </audio>
+        <br>
+        <br> 
+        <p>
+            <a href="https://www.pinterest.com/" target="_blank">
+                Encuentra más ideas creativas en Pinterest
+            </a>
+        </p>
+
+    </section>
+
+    <section class="pedido" id="pedido">
+        <h2>Realiza tu pedido</h2>
+        <p>Completa el siguiente formulario para solicitar tu entrega.</p>
+        <form onsubmit="enviarPedido(event)">
+            <label>Nombre completo:</label>
+            <input type="text" id="nombre" placeholder="Escribe tu nombre" required>
+
+            <label>Correo electrónico:</label>
+            <input type="email" placeholder="ejemplo@gmail.com" required>
+
+            <label>Teléfono:</label>
+            <input type="tel" placeholder="Número de contacto" required>
+
+            <label>Dirección de entrega:</label>
+            <input type="text" placeholder="Calle, número y colonia" required>
+
+            <label>Ciudad:</label>
+            <input type="text" placeholder="Escribe tu ciudad" required>
+
+            <label>Productos solicitados:</label>
+            <textarea id="productosPedido" rows="4" placeholder="Escribe los productos que necesitas..."></textarea>
+
+            <label>Forma de pago:</label>
+
+            <select required>
+                <option value="">Selecciona una opción</option>
+                <option>Efectivo</option>
+                <option>Transferencia bancaria</option>
+                <option>Pago contra entrega</option>
+            </select>
+
+            <label>Comentarios adicionales:</label>
+            <textarea rows="5" placeholder="Escribe aquí tus comentarios o indicaciones especiales..."></textarea>
+            <button type="submit">Enviar pedido</button>
+
+        </form>
+
+    </section>
+
+
+    <section class="comentarios">
+
+        <h2>Opiniones de nuestros clientes</h2>
+
+        <div class="opinion">
+            <h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+            <p>"Me encanta la variedad de productos y lo fácil que es comprar."</p>
+            <strong>- Cliente Paperix</strong>
+        </div>
+
+        <div class="opinion">
+            <h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+            <p>"Una excelente opción para comprar mis útiles escolares."</p>
+            <strong>- Cliente Paperix</strong>
+        </div>
+
+        <h3>Déjanos tu comentario</h3>
+
+        <form onsubmit="enviarComentario(event)">
+
+            <input type="text" id="usuario" placeholder="Tu nombre" required>
+            <textarea id="comentario" rows="4" placeholder="Escribe tu opinión aquí..." required></textarea>
+            <button type="submit">Publicar comentario</button>
+
+        </form>
+
+        <div id="comentariosNuevos"></div>
+
+    </section>
+
+
+    <footer id="contacto">
+
+        <h2>✏️ Paperix</h2>
+
+        <p>¡Dale color a tus ideas!</p>
+
+        <div class="enlaces">
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#productos">Productos</a>
+            <a href="#pedido">Pedidos</a>
+        </div>
+
+        <p>Contacto: @paperix.com</p>
+        <p>Elaborado por: Yessica Quechol Pérez  5A Programación matutino.</p>
+
+        <p>Tu papelería favorita, ahora en línea.</p>
+
+    </footer>
+
+
+
+    <script>
+
+        let total = 0;
+        let productos = [];
+
+        function agregar(nombre, precio) {
+            productos.push({nombre, precio});
+            total += precio;
+            actualizar();
+
+        }
+        function actualizar() {
+            let lista = document.getElementById("lista");
+            lista.innerHTML = "";
+            productos.forEach((producto) => {
+
+                let elemento = document.createElement("li");
+                elemento.textContent =
+                    producto.nombre + " - $" + producto.precio;
+
+                lista.appendChild(elemento);
+            });
+
+            document.getElementById("total").textContent = total;
+            document.getElementById("productosPedido").value =
+                productos.map(p => p.nombre + " - $" + p.precio).join("\n");
+
+        }
+        function vaciar() {
+            productos = [];
+            total = 0;
+            actualizar();
+        }
+
+ function enviarPedido(event) {
+
+            event.preventDefault();
+            if (productos.length === 0 &&
+                document.getElementById("productosPedido").value.trim() === "") {
+                alert("Agrega al menos un producto a tu pedido.");
+                return;
+
+            }
+            alert("¡Gracias " +
+                document.getElementById("nombre").value +
+                "! Tu pedido ha sido registrado.");
+            event.target.reset();
+            vaciar();
+
+        }
+
+        function enviarComentario(event) {
+            event.preventDefault();
+
+            let nombre = document.getElementById("usuario").value;
+            let comentario = document.getElementById("comentario").value;
+            let nuevo = document.createElement("div");
+
+            nuevo.className = "opinion";
+            let titulo = document.createElement("strong");
+            titulo.textContent = nombre;
+            let texto = document.createElement("p");
+
+            texto.textContent = comentario;
+            nuevo.appendChild(titulo);
+            nuevo.appendChild(texto);
+            document.getElementById("comentariosNuevos").appendChild(nuevo);
+            event.target.reset();
+
+        }
+    </script></body>
+</html>
